@@ -6,7 +6,8 @@
 <title>Fatir Web Maker</title>
 
 <style>
-body {
+html, body {
+  height: 100%;
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
   color: white;
@@ -44,9 +45,23 @@ body::after {
   100% { background-position: 100% 50%; }
 }
 
+/* SLIDER */
+.slider {
+  display: flex;
+  height: 100vh;
+  transition: 0.5s;
+}
+
+.slide {
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CONTAINER */
 .container {
   max-width: 400px;
-  margin: auto;
   padding: 20px;
 }
 
@@ -57,7 +72,6 @@ body::after {
   border-radius: 50%;
   margin-top: 30px;
   border: 2px solid #a855f7;
-
   object-fit: contain;
   background: black;
 }
@@ -122,83 +136,204 @@ body::after {
   color: black;
 }
 
-footer {
-  margin-top: 20px;
-  font-size: 12px;
-  color: #94a3b8;
+/* NAV */
+.nav-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: #c084fc;
+  z-index: 999;
+}
+.next { right: 10px; }
+.prev { left: 10px; }
+
+/* DOTS */
+.dots {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.dots span {
+  width: 8px;
+  height: 8px;
+  background: #555;
+  border-radius: 50%;
+}
+.dots .active {
+  background: #a855f7;
+  transform: scale(1.4);
 }
 
-.desc {
-  margin: 10px 0;
-  font-size: 12px;
-  color: #cbd5e1;
+/* REPORT */
+.report-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: pulse 1.5s infinite;
+}
+.report-icon {
+  width: 28px;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,255,0,0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(0,255,0,0); }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-  <div class="profile">
-    <img src="https://a.top4top.io/p_3739jgj1q0.jpg">
-    <h1>FATIR SAMP | 777 TIME</h1>
-    <p>Tidak semua orang dikenal, tidak semua orang terpecaya.</p>
+<button class="nav-btn prev" onclick="prevSlide()">≪</button>
+<button class="nav-btn next" onclick="nextSlide()">≫</button>
 
-    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶ Play</button>
+<div class="slider" id="slider">
 
-    <input type="text" id="musicInput" class="music-input" placeholder="𝐼𝓃𝓅𝓊𝓉 𝓎𝑜𝓊 𝓁𝒾𝓃𝓀 𝓂𝓊𝓈𝒾𝒸">
+  <!-- SLIDE 1 -->
+  <div class="slide">
+    <div class="container">
+      <div class="profile">
+        <img src="https://a.top4top.io/p_3739jgj1q0.jpg">
+        <h1>FATIR SAMP | 777 TIME</h1>
+        <p>Tidak semua orang dikenal, tidak semua orang terpecaya.</p>
 
-    <button class="music-btn" onclick="playFromLink()">🎧 𝒫𝓁𝒶𝓎 𝑀𝓊𝓈𝒾𝒸</button>
+        <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶ Play</button>
+
+        <input type="text" id="musicInput" class="music-input" placeholder="𝐼𝓃𝓅𝓊𝓉 𝓁𝒾𝓃𝓀 𝓂𝓊𝓈𝒾𝒸">
+
+        <button class="music-btn" onclick="playFromLink()">🎧 Play Music</button>
+      </div>
+
+      <div class="links">
+        <a href="https://tiktok.com/@kingjose.boren">TikTok</a>
+        <a href="https://www.youtube.com/@fatirrxyz">YouTube</a>
+        <a href="https://discord.gg/JcYbdJfgF">Discord Store</a>
+      </div>
+    </div>
   </div>
 
-  <div class="links">
-    <a href="https://tiktok.com/@kingjose.boren" target="_blank">TikTok</a>
-    <a href="https://www.youtube.com/@fatirrxyz" target="_blank">YouTube</a>
-    <a href="https://discord.gg/JcYbdJfgF" target="_blank">Discord</a>
-    <a href="https://allwebproduk.vercel.app/" target="_blank">Website</a>
+  <!-- SLIDE 2 -->
+  <div class="slide">
+    <div class="container">
+      <div class="profile">
+        <h1>DISCORD SERVER</h1>
+        <p>Kontrol musik tetap bisa dipakai disini</p>
+
+        <button class="music-btn" onclick="toggleMusic()" id="musicBtn2">▶ Play</button>
+      </div>
+
+      <div class="links">
+        <a href="https://discord.gg/k3jQjgKKk">South Nation Roleplay</a>
+        <a href="https://discord.gg/Y5BqvkNFv">FnG SNRP</a>
+        <a href="https://whatsapp.com/channel/0029Vb899jYKgsNpzdEfbN3N">Saluran Gwe</a>
+      </div>
+    </div>
   </div>
 
-  <footer>© 2026 - FATIR WEB MAKER</footer>
-
-  <div class="desc">
-    Website ini memiliki copyright dari FATIR WEB MAKER yang dikerjakan seorang diri dan apabila ada seseorang yang menggunakan source code tanpa izin maka dia akan terkena sanksi seberat-beratnya.
-  </div>
 </div>
 
-<audio id="bgMusic" loop></audio>
+<div class="dots" id="dots"></div>
+
+<audio id="bgMusic"></audio>
+
+<a href="https://wa.me/6285881867694" class="report-btn">
+  <img src="https://j.top4top.io/p_37427h5vx0.png" class="report-icon">
+</a>
 
 <script>
+let index = 0;
+const slider = document.getElementById("slider");
+
+/* SLIDE */
+function updateSlide() {
+  slider.style.transform = "translateX(-" + (index * 100) + "%)";
+  updateDots();
+}
+
+function nextSlide() {
+  index = (index + 1) % slider.children.length;
+  updateSlide();
+}
+
+function prevSlide() {
+  index = (index - 1 + slider.children.length) % slider.children.length;
+  updateSlide();
+}
+
+/* SWIPE */
+let startX = 0;
+document.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+document.addEventListener("touchend", e => {
+  let diff = startX - e.changedTouches[0].clientX;
+  if (diff > 50) nextSlide();
+  if (diff < -50) prevSlide();
+});
+
+/* DOTS */
+const dotsContainer = document.getElementById("dots");
+for (let i = 0; i < slider.children.length; i++) {
+  let dot = document.createElement("span");
+  dot.onclick = () => { index = i; updateSlide(); };
+  dotsContainer.appendChild(dot);
+}
+
+function updateDots() {
+  [...dotsContainer.children].forEach((d,i)=>{
+    d.classList.toggle("active", i===index);
+  });
+}
+updateDots();
+
+/* AUTO SLIDE */
+let auto = setInterval(nextSlide, 4000);
+document.addEventListener("touchstart", ()=> clearInterval(auto));
+
+/* MUSIC */
 const music = document.getElementById("bgMusic");
-const btn = document.getElementById("musicBtn");
+const btn1 = document.getElementById("musicBtn");
+const btn2 = document.getElementById("musicBtn2");
 
-function toggleMusic() {
-  if (!music.src) {
-    alert("Masukkan link musik dulu!");
-    return;
-  }
-
+function updateButtons() {
   if (music.paused) {
-    music.play();
-    btn.innerHTML = "⏸ Pause";
+    btn1.innerHTML = "▶ Play";
+    if (btn2) btn2.innerHTML = "▶ Play";
   } else {
-    music.pause();
-    btn.innerHTML = "▶ Play";
+    btn1.innerHTML = "⏸ Pause";
+    if (btn2) btn2.innerHTML = "⏸ Pause";
   }
 }
 
-function playFromLink() {
-  const input = document.getElementById("musicInput").value;
-
-  if (input === "") {
-    alert("Link kosong!");
-    return;
+function toggleMusic() {
+  if (!music.src) return alert("Masukkan link dulu!");
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
   }
+  updateButtons();
+}
 
-  music.src = input;
+function playFromLink() {
+  let link = document.getElementById("musicInput").value;
+  if (!link) return alert("Kosong!");
+  music.src = link;
   music.play();
-  btn.innerHTML = "⏸ Pause";
+  updateButtons();
 }
 </script>
 
 </body>
-</html>
+  </html>
