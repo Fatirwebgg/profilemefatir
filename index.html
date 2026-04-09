@@ -116,6 +116,14 @@ body::after {
   color: black;
 }
 
+/* PLAYER */
+#playerContainer iframe {
+  margin-top: 15px;
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+}
+
 /* LINKS */
 .links a {
   display: block;
@@ -210,11 +218,13 @@ body::after {
         <h1>FATIR SAMP | 777 TIME</h1>
         <p>Tidak semua orang dikenal, tidak semua orang terpecaya.</p>
 
-        <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶ Play</button>
+        <button class="music-btn" onclick="toggleMusic()" id="musicBtn">⏹ Stop</button>
 
-        <input type="text" id="musicInput" class="music-input" placeholder="𝐼𝓃𝓅𝓊𝓉 𝓁𝒾𝓃𝓀 𝓂𝓊𝓈𝒾𝒸">
+        <input type="text" id="musicInput" class="music-input" placeholder="Input link YouTube / Spotify">
 
         <button class="music-btn" onclick="playFromLink()">🎧 Play Music</button>
+
+        <div id="playerContainer"></div>
       </div>
 
       <div class="links">
@@ -232,7 +242,7 @@ body::after {
         <h1>DISCORD SERVER</h1>
         <p>Kontrol musik tetap bisa dipakai disini</p>
 
-        <button class="music-btn" onclick="toggleMusic()" id="musicBtn2">▶ Play</button>
+        <button class="music-btn" onclick="toggleMusic()" id="musicBtn2">⏹ Stop</button>
       </div>
 
       <div class="links">
@@ -246,8 +256,6 @@ body::after {
 </div>
 
 <div class="dots" id="dots"></div>
-
-<audio id="bgMusic"></audio>
 
 <a href="https://wa.me/6285881867694" class="report-btn">
   <img src="https://j.top4top.io/p_37427h5vx0.png" class="report-icon">
@@ -301,39 +309,72 @@ updateDots();
 let auto = setInterval(nextSlide, 4000);
 document.addEventListener("touchstart", ()=> clearInterval(auto));
 
-/* MUSIC */
-const music = document.getElementById("bgMusic");
+/* MUSIC FIX */
+const playerContainer = document.getElementById("playerContainer");
 const btn1 = document.getElementById("musicBtn");
 const btn2 = document.getElementById("musicBtn2");
 
+let isPlaying = false;
+
 function updateButtons() {
-  if (music.paused) {
+  if (!isPlaying) {
     btn1.innerHTML = "▶ Play";
     if (btn2) btn2.innerHTML = "▶ Play";
   } else {
-    btn1.innerHTML = "⏸ Pause";
-    if (btn2) btn2.innerHTML = "⏸ Pause";
+    btn1.innerHTML = "⏹ Stop";
+    if (btn2) btn2.innerHTML = "⏹ Stop";
   }
 }
 
 function toggleMusic() {
-  if (!music.src) return alert("Masukkan link dulu!");
-  if (music.paused) {
-    music.play();
-  } else {
-    music.pause();
-  }
+  if (!playerContainer.innerHTML) return alert("Masukkan link dulu!");
+  playerContainer.innerHTML = "";
+  isPlaying = false;
   updateButtons();
 }
 
 function playFromLink() {
-  let link = document.getElementById("musicInput").value;
+  let link = document.getElementById("musicInput").value.trim();
   if (!link) return alert("Kosong!");
-  music.src = link;
-  music.play();
+
+  let embed = "";
+
+  if (link.includes("youtube.com") || link.includes("youtu.be")) {
+    let id = link.includes("watch?v=") 
+      ? link.split("v=")[1].split("&")[0] 
+      : link.split("/").pop();
+
+    embed = `
+    <iframe 
+      src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>`;
+  }
+
+  else if (link.includes("spotify.com")) {
+    let embedLink = link.includes("embed") 
+      ? link 
+      : link.replace("open.spotify.com/", "open.spotify.com/embed/");
+
+    embed = `
+    <iframe 
+      src="${embedLink}"
+      frameborder="0"
+      allow="autoplay; encrypted-media">
+    </iframe>`;
+  }
+
+  else {
+    return alert("Link tidak didukung!");
+  }
+
+  playerContainer.innerHTML = embed;
+  isPlaying = true;
   updateButtons();
 }
 </script>
 
 </body>
-  </html>
+</html>
